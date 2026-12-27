@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="440" viewBox="0 0 850 440" role="img" aria-labelledby="title desc">
+<title id="title">Synthetic treatment-effect curve decaying to zero with distance</title>
+<desc id="desc">Illustrative effect falls from 13.5 units at 0 meters to zero by 800 meters. Not an empirical estimate.</desc>
+<rect width="850" height="440" fill="white"/>
+<text x="50" y="48" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#152238">Distance-response intuition</text>
+<text x="50" y="79" font-family="Arial, sans-serif" font-size="16" fill="#465569">Hypothetical treatment effects that fade with distance</text>
+<g>
+<line x1="95" y1="95" x2="95" y2="270" stroke="#475569" stroke-width="1.5"/>
+<line x1="95" y1="270" x2="717" y2="270" stroke="#475569" stroke-width="1.5"/>
+<line x1="95" y1="270" x2="717" y2="270" stroke="#94A3B8" stroke-dasharray="4,6"/>
+<text x="82" y="275" text-anchor="end" font-family="Arial" font-size="15" fill="#475569">0</text>
+<text x="82" y="95" text-anchor="end" font-family="Arial" font-size="15" fill="#475569">+</text>
+<polyline points="95.0,87.8 215.0,148.5 335.0,199.8 455.0,243.0 575.0,270.0 695.0,270.0" fill="none" stroke="#0D9488" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
+<line x1="95.0" y1="270" x2="95.0" y2="276" stroke="#64748B"/><text x="95.0" y="299" font-family="Arial" font-size="14" text-anchor="middle" fill="#475569">0</text>
+<line x1="215.0" y1="270" x2="215.0" y2="276" stroke="#64748B"/><text x="215.0" y="299" font-family="Arial" font-size="14" text-anchor="middle" fill="#475569">200</text>
+<line x1="335.0" y1="270" x2="335.0" y2="276" stroke="#64748B"/><text x="335.0" y="299" font-family="Arial" font-size="14" text-anchor="middle" fill="#475569">400</text>
+<line x1="455.0" y1="270" x2="455.0" y2="276" stroke="#64748B"/><text x="455.0" y="299" font-family="Arial" font-size="14" text-anchor="middle" fill="#475569">600</text>
+<line x1="575.0" y1="270" x2="575.0" y2="276" stroke="#64748B"/><text x="575.0" y="299" font-family="Arial" font-size="14" text-anchor="middle" fill="#475569">800</text>
+<line x1="695.0" y1="270" x2="695.0" y2="276" stroke="#64748B"/><text x="695.0" y="299" font-family="Arial" font-size="14" text-anchor="middle" fill="#475569">1000</text>
+<line x1="575" y1="120" x2="575" y2="270" stroke="#64748B" stroke-dasharray="4,5"/>
+<text x="594" y="144" font-family="Arial" font-size="16" fill="#334155">Assumed zero after 800 m</text>
+<text x="405" y="336" text-anchor="middle" font-family="Arial" font-size="17" fill="#334155">Distance from intervention (meters)</text>
+<text x="33" y="200" text-anchor="middle" transform="rotate(-90 33 200)" font-family="Arial" font-size="17" fill="#334155">Treatment effect (arbitrary units)</text>
+</g>
+<line x1="50" y1="381" x2="800" y2="381" stroke="#CBD5E1"/>
+<text x="50" y="410" font-family="Arial, sans-serif" font-size="14" fill="#64748B">SYNTHETIC TEACHING FIGURE • not a source-paper result</text>
+</svg>

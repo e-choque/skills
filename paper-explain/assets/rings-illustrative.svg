@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="440" viewBox="0 0 850 440" role="img" aria-labelledby="title desc">
+<title id="title">Illustrative inner treated ring and outer comparison ring</title>
+<desc id="desc">A point treatment at the center. Small inner circle is treated; surrounding annulus is comparison; outside is excluded. All positions synthetic.</desc>
+<rect width="850" height="440" fill="#ffffff"/>
+<text x="50" y="48" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#152238">Spatial ring design</text>
+<text x="50" y="79" font-family="Arial, sans-serif" font-size="16" fill="#465569">Illustrative geometry — not a measured study area</text>
+<g transform="translate(0 65)">
+<circle cx="187" cy="147" r="133" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="187" cy="147" r="76" fill="#FFF3E2" stroke="#D97706" stroke-width="2.5"/>
+<circle cx="178" cy="110" r="4" fill="#B45309"/>
+<circle cx="211" cy="129" r="4" fill="#B45309"/>
+<circle cx="147" cy="151" r="4" fill="#B45309"/>
+<circle cx="180" cy="179" r="4" fill="#B45309"/>
+<circle cx="133" cy="128" r="4" fill="#B45309"/>
+<circle cx="219" cy="161" r="4" fill="#B45309"/><circle cx="260" cy="92" r="4" fill="#2563EB"/>
+<circle cx="263" cy="191" r="4" fill="#2563EB"/>
+<circle cx="106" cy="225" r="4" fill="#2563EB"/>
+<circle cx="97" cy="76" r="4" fill="#2563EB"/>
+<circle cx="202" cy="50" r="4" fill="#2563EB"/>
+<circle cx="294" cy="151" r="4" fill="#2563EB"/>
+<circle cx="138" cy="53" r="4" fill="#2563EB"/>
+<circle cx="92" cy="166" r="4" fill="#2563EB"/>
+<path d="M187 135 L197 157 L177 157Z" fill="#1E40AF"/>
+<line x1="187" y1="147" x2="320" y2="147" stroke="#2563EB" stroke-dasharray="5,6" stroke-width="1.5"/>
+<line x1="187" y1="147" x2="263" y2="147" stroke="#D97706" stroke-dasharray="4,5" stroke-width="1.5"/>
+<text x="341" y="63" font-family="Arial, sans-serif" font-size="18" fill="#172036" font-weight="700">Inner band: treated</text>
+<text x="341" y="87" font-family="Arial, sans-serif" font-size="15" fill="#465569">0 ≤ distance ≤ dₜ</text>
+<text x="341" y="141" font-family="Arial, sans-serif" font-size="18" fill="#172036" font-weight="700">Outer band: comparison</text>
+<text x="341" y="165" font-family="Arial, sans-serif" font-size="15" fill="#465569">dₜ &lt; distance ≤ d꜀</text>
+<text x="341" y="226" font-family="Arial, sans-serif" font-size="17" fill="#172036">Center: hypothetical intervention</text>
+<text x="341" y="253" font-family="Arial, sans-serif" font-size="15" fill="#465569">Outside the outer circle: omitted</text>
+</g>
+<line x1="50" y1="381" x2="800" y2="381" stroke="#CBD5E1"/>
+<text x="50" y="410" font-family="Arial, sans-serif" font-size="14" fill="#64748B">SYNTHETIC TEACHING FIGURE • not a source-paper result</text>
+</svg>

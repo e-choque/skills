@@ -1,0 +1,280 @@
+% ============================================================================
+% TITLE OF THE TALK
+% ============================================================================
+% Purpose:  NN-minute presentation for AUDIENCE. What they should remember.
+% Style:    Paul Goldsmith-Pinkham's tips (github.com/paulgp/beamer-tips).
+% Colours:  one meaning throughout, e.g. blue = better; orange = worse;
+%           green = our rules; grey = data.
+% Compile:  slides          pdflatex deck.tex
+%           speaking guide  pdflatex -jobname=deck_notes "\def\shownotes{1}\input{deck.tex}"
+%           Run each one twice, or use the skill's build_deck.py.
+% ============================================================================
+% This template compiles as it is. Its content is an INVENTED example: one frame
+% per pattern. Keep the preamble, copy the patterns you need, delete the rest.
+\documentclass[12pt,aspectratio=169,xcolor={table}]{beamer}
+
+% One file, two PDFs: the slides, or only the speaking guide.
+\ifdefined\shownotes
+  \setbeameroption{show only notes}
+\else
+  \setbeameroption{hide notes}
+\fi
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{lato.sty}{%
+  \usepackage[defaultsans]{lato}
+  \pdfmapfile{+lato.map}}{}   % the map helps LaTeX installations that have not registered Lato
+\usepackage{textcomp}
+\usepackage{amsmath}
+\usefonttheme[onlymath]{serif}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{appendixnumberbeamer}                         % the appendix does not count in the page total
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta,shapes.geometric}
+\graphicspath{{deck_figures/}}
+
+% ---- Colours (colour-blind safe) -------------------------------------------
+\definecolor{cBlue}{RGB}{0,114,178}
+\definecolor{cOrange}{RGB}{213,94,0}
+\definecolor{cGreen}{RGB}{0,158,115}
+\definecolor{cYellow}{RGB}{240,228,66}
+\definecolor{cGrey}{RGB}{110,116,125}
+\newcommand{\bl}[1]{\textcolor{cBlue}{#1}}
+\newcommand{\og}[1]{\textcolor{cOrange}{#1}}
+\newcommand{\gr}[1]{\textcolor{cGreen}{#1}}
+\newcommand{\gy}[1]{\textcolor{cGrey}{#1}}
+
+% ---- Beamer look: minimal --------------------------------------------------
+\setbeamercolor{frametitle}{fg=cBlue}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}{--}
+\setbeamercolor{itemize item}{fg=cBlue}
+\setbeamercolor{button}{bg=cBlue!12,fg=cBlue}
+\setbeamersize{text margin left=1.4em,text margin right=1.4em}
+\newenvironment{wideitemize}{\itemize\addtolength{\itemsep}{9pt}}{\enditemize}
+\hyphenpenalty=10000          % no words cut at the end of a line
+\exhyphenpenalty=10000
+
+% ---- Buttons: \goto{label}{text} and \goback{label} --------------------------
+\newcommand{\goto}[2]{\hyperlink{#1}{\beamergotobutton{#2}}}
+\newcommand{\goback}[1]{\hyperlink{#1}{\beamerreturnbutton{Back}}}
+
+% ---- Coloured card: \card{colour}{heading}{text} -----------------------------
+\newcommand{\card}[3]{%
+  \tikz\node[fill=#1!12,draw=#1,line width=0.8pt,rounded corners=3pt,inner sep=6pt,
+             text width=\dimexpr\linewidth-14pt\relax,align=left]
+    {\textcolor{#1}{\textbf{#2}}\\[2pt]#3};}
+
+% ---- Yellow sentence to remember: \remember{text} ----------------------------
+\newcommand{\remember}[1]{\tikz\node[fill=cYellow!35,rounded corners=3pt,inner sep=6pt]{#1};}
+
+% ---- One big number: \bignumber{colour}{text} --------------------------------
+\newcommand{\bignumber}[2]{{\fontsize{38}{42}\selectfont\bfseries\textcolor{#1}{#2}\par}}
+
+% ---- Label at the top right of a slide: \datelabel{text} ---------------------
+\newcommand{\datelabel}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,fill=cYellow!65,rounded corners=3pt,inner sep=4pt,font=\small\bfseries]
+      at ([xshift=-0.45cm,yshift=-0.26cm]current page.north east) {#1};
+  \end{tikzpicture}}
+
+% ---- Speaking guide: three kinds of page -------------------------------------
+%  \say{slide}{time}{clock at the end}{text}   what to say aloud
+%  \background{title}{text}                    for the speaker to study; not read aloud
+%  \extra{title}{time}{text}                   an appendix slide, only if a button is pressed
+\ifdefined\shownotes\setbeamercolor{background canvas}{bg=cYellow!8}\fi
+\setbeamertemplate{note page}{%
+  \pagecolor{cYellow!8}\vspace{6pt}\hspace*{4pt}%
+  \begin{minipage}{0.97\textwidth}\insertnote\end{minipage}}
+\newcommand{\notetext}[1]{\par\medskip\normalsize\raggedright\setlength{\parskip}{5pt}#1}
+\newcommand{\say}[4]{\note{{\large\bl{\textbf{#1}}\hfill\textbf{#2}\quad\gy{\normalsize(clock: #3)}}\notetext{#4}}}
+\newcommand{\background}[2]{\note{{\large\gr{\textbf{#1}}\hfill\normalsize\gy{Background: do not read aloud}}\notetext{#2}}}
+\newcommand{\extra}[3]{\note{{\large\bl{\textbf{#1}}\hfill\normalsize\gy{If you press the button: #2}}\notetext{#3}}}
+% A sentence the speaker can say, at the top of a background page
+\newcommand{\sayline}[1]{\colorbox{cYellow!60}{\parbox{0.96\linewidth}{\textbf{Say:} ``#1''}}\par}
+
+\title{Does a new park bring cafes?}
+\author{Name of the speaker}
+\date{Month Year}
+
+\begin{document}
+
+% ============================================================================
+% 0. Title
+% ============================================================================
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[cBlue] (current page.north west) rectangle ([xshift=0.45cm]current page.south west);
+    \fill[cGreen] ([xshift=0.45cm]current page.north west) rectangle ([xshift=0.6cm]current page.south west);
+    \fill[cOrange] ([xshift=0.6cm]current page.north west) rectangle ([xshift=0.75cm]current page.south west);
+  \end{tikzpicture}
+  \hspace*{0.6cm}\begin{minipage}{0.9\textwidth}
+    {\Huge\bfseries\bl{Does a new park\\[4pt]bring cafes?}\par}
+    \vspace{14pt}
+    {\Large An invented example\par}
+    \vspace{28pt}
+    {\large Name of the speaker\par}
+    \vspace{4pt}
+    {\gy{Month Year}}
+  \end{minipage}
+\end{frame}
+\say{Title}{0:10}{0:10}{In the next four minutes I will show you how we ask whether a park brings cafes.}
+
+% ============================================================================
+% 1. Pattern: the idea, as a drawing. The title is the message of the slide.
+% ============================================================================
+\begin{frame}[label=idea]{We compare a street with a twin street}
+  \centering
+  \vspace{6pt}
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    % The text is a separate node, so it does not change the size of the shape.
+    \foreach \x/\col/\name in {0/cBlue/Near the park, 6/cGrey/Far from it} {
+      \node[fill=\col,rounded corners=4pt,minimum width=4.4cm,minimum height=2.2cm] at (\x,0) {};
+      \node[white,font=\large\bfseries] at (\x,0) {\name};
+    }
+    \node[font=\Huge,cGrey] at (3,0) {?};
+  \end{tikzpicture}
+  \par\vspace{20pt}
+  \remember{Like two plants: \textbf{same} pot, \bl{\textbf{only one}} gets water}
+\end{frame}
+\say{1. The idea}{0:40}{0:50}{Imagine two plants in the same kind of pot. You water only one. If it grows more, it is because of the water.
+
+We do the same with streets. One is near the new park, and the other is far from it. They looked alike before. If cafes grow more near the park, the park may be the reason.}
+
+% ============================================================================
+% 2. Pattern: a figure and one big number
+% ============================================================================
+\begin{frame}[label=figure]{Streets near the park gained more cafes}
+  \datelabel{2020--2024}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \centering
+      % Replace with \includegraphics[width=\linewidth]{figure.pdf}, drawn at its real size
+      \begin{tikzpicture}[x=1.7cm,y=0.5cm]
+        \draw[cGrey!60] (0,0) -- (4.2,0);
+        \draw[cGrey,line width=1.6pt] (0.2,2) -- (3.6,3);
+        \draw[cBlue,line width=1.6pt] (0.2,2) -- (3.6,8);
+        \node[anchor=south,cBlue,font=\bfseries] at (3.1,8.2) {Near};
+        \node[anchor=north,cGrey,font=\bfseries] at (3.1,2.4) {Far};
+        \node[anchor=north,font=\small,cGrey] at (0.2,-0.1) {2020};
+        \node[anchor=north,font=\small,cGrey] at (3.6,-0.1) {2024};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.39\textwidth}
+      Near the park:\par
+      \bignumber{cBlue}{+6}
+      cafes per street
+      \par\vspace{12pt}
+      Far from it: \gy{\textbf{+1}}
+      \par\vspace{12pt}
+      \goto{app-data}{The data}
+    \end{column}
+  \end{columns}
+\end{frame}
+\say{2. The figure}{0:40}{1:30}{Here is what happened. The blue line is the streets near the park. The grey line is the streets far from it.
+
+Both start at two cafes. Near the park there are six more; far from it, one more.
+
+\gy{If asked where the data come from: press the button.}}
+
+% ============================================================================
+% 3. Pattern: a table revealed in steps. One real case, worked by hand.
+% ============================================================================
+\begin{frame}[label=example]{One street, worked by hand}
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{l r r r}
+    \toprule
+    Cafes & 2020 & 2024 & Change \\
+    \midrule
+    \bl{Near the park} & 2 & 8 & \uncover<2->{\only<2->{\cellcolor{cBlue!18}}\textbf{+6}} \\
+    \gy{Far from it} & 2 & 3 & \uncover<2->{\only<2->{\cellcolor{cGrey!18}}\textbf{+1}} \\
+    \midrule
+    \textbf{Difference} & & & \uncover<3->{\bl{\textbf{+5}}} \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{14pt}
+  % \only swaps text in the same place; \uncover keeps the space, so nothing jumps.
+  \only<1>{\gy{How much did each street change?}}%
+  \only<2>{Near the park: \bl{\textbf{+6}}. Far from it: \gy{\textbf{+1}}}%
+  \only<3>{\bl{\textbf{Five more cafes}} than without the park}
+\end{frame}
+\say{3. The example (KEY SLIDE, 2 clicks)}{1:00}{2:30}{Let us do it by hand, with one street of each kind. Both start with two cafes.
+
+\textbf{[Click]} Near the park it goes from two to eight: six more. Far from it, from two to three: one more.
+
+\textbf{[Click]} So the street near the park gained five more cafes than the other one. That is our answer.}
+
+\background{3a. Why subtract?}{%
+\sayline{Some cafes would have opened anyway, so we take those away.}
+
+Think of a \textbf{tide}: when it comes in, all the boats go up. To know whether one boat went up by itself, compare it with the others.
+
+Here, one cafe opened even without a park. That is the tide. So the park explains $6-1=\mathbf{5}$, not 6.}
+
+% ============================================================================
+% 4. Pattern: the equation, right AFTER its example, with the same numbers
+% ============================================================================
+\begin{frame}[label=equation]{The same thing, in one equation}
+  \centering
+  \vspace{-4pt}
+  {\huge
+  \[
+    \underbrace{\text{effect}}_{\text{\normalsize what we want}}
+    \;=\;
+    \underbrace{\bl{\Delta Y_{\text{near}}}}_{\text{\normalsize\bl{change near the park}}}
+    \;-\;
+    \underbrace{\gy{\Delta Y_{\text{far}}}}_{\text{\normalsize\gy{change far from it}}}
+  \]}
+  \uncover<2->{%
+  \vspace{4pt}
+  {\LARGE\[ 5 \;=\; \bl{6} \;-\; \gy{1} \]}
+  \vspace{4pt}
+  \remember{We subtract what would have happened \textbf{anyway}}}
+\end{frame}
+\say{4. The equation (1 click)}{0:40}{3:10}{Now the same thing as an equation. You already know everything in it. The triangle only means ``change''.
+
+\textbf{[Click]} Here it is with our numbers: six minus one, five.}
+
+% ============================================================================
+% 5. Pattern: the last slide. One picture, and an honest limit.
+% ============================================================================
+\begin{frame}[label=last]{The park brought cafes, in our two streets}
+  \centering
+  \vspace{4pt}
+  \begin{minipage}[t]{0.47\textwidth}
+    \card{cBlue}{What we found}{\textbf{Five more cafes}\\near the park}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\textwidth}
+    \card{cOrange}{One limit}{Only \textbf{two streets}:\\it may not hold elsewhere}
+  \end{minipage}
+  \par\vspace{24pt}
+  \remember{Same start, \bl{\textbf{one difference}}, one answer}
+\end{frame}
+\say{5. The end}{0:50}{4:00}{So, the street near the park gained five more cafes than its twin.
+
+One limit: these are only two streets. With more streets we could be more certain.
+
+If you remember one thing: same start, one difference, one answer. Thank you.}
+
+% ============================================================================
+% Appendix: one frame per likely question, each with a Back button
+% ============================================================================
+\appendix
+
+\begin{frame}[label=app-data]{Where the data come from}
+  \begin{wideitemize}
+    \item We \textbf{invented} them, to show the patterns of this template
+    \item Near the park: 2 cafes in 2020, 8 in 2024
+    \item Far from it: 2 cafes in 2020, 3 in 2024
+  \end{wideitemize}
+  \par\vspace{12pt}\hfill\goback{figure}
+\end{frame}
+\extra{The data}{20 seconds}{These numbers are invented. They only show how the template works.}
+
+\end{document}
